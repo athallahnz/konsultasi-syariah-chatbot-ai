@@ -1,0 +1,457 @@
+:root {
+    --brand-brown: #622200;
+    --brand-brown-2: #4d1b00;
+    --brand-green: #0b6b2e;
+    --soft-bg: #f4f6f7;
+    --shadow-md: 0 10px 30px rgba(16, 24, 40, 0.1);
+}
+
+body {
+    background: var(--soft-bg);
+}
+
+/* =========================================
+   LAYOUT SPACING (FIX: content tidak ketutup navbar)
+   ========================================= */
+.page-container {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.page-top-space {
+    padding-top: 96px; /* desktop */
+}
+
+@media (max-width: 576px) {
+    .page-top-space {
+        padding-top: 122px; /* mobile: navbar + collapse */
+    }
+}
+
+/* =========================================
+   NAVBAR FLOATING PILL
+   ========================================= */
+.navbar-floating {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1035;
+
+    width: min(1120px, calc(100% - 32px));
+    padding: 10px 14px;
+
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(98, 34, 0, 0.12);
+    border-radius: 999px;
+    box-shadow: var(--shadow-md);
+}
+
+/* BRAND hijau */
+.brand-green-pill {
+    background: var(--brand-green);
+    color: #fff !important;
+    border-radius: 999px;
+    padding: 10px 14px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    line-height: 1;
+}
+
+.brand-green-pill:hover {
+    color: #fff !important;
+    filter: brightness(0.95);
+}
+
+/* Brand text only (desktop + mobile) */
+.brand-text-only {
+    white-space: nowrap;
+}
+
+/* Mobile: kecilkan teks & padding agar tetap inline */
+@media (max-width: 576px) {
+    .brand-text-only {
+        font-size: 13px; /* lebih kecil di mobile */
+        padding: 8px 12px; /* rapat */
+        border-radius: 14px; /* reset pill biar tidak kepanjangan */
+        letter-spacing: 0; /* teks lebih padat */
+    }
+}
+
+@media (max-width: 360px) {
+    .brand-text-only {
+        max-width: 70vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+/* Nav links */
+.navbar-floating .nav-link {
+    color: #374151;
+    font-weight: 700;
+    padding: 0.55rem 0.8rem;
+    border-radius: 10px;
+}
+
+.navbar-floating .nav-link:hover {
+    color: var(--brand-brown);
+}
+
+.navbar-floating .nav-link.active {
+    color: var(--brand-brown);
+    font-weight: 900;
+}
+
+/* Icon button */
+.nav-icon-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(98, 34, 0, 0.25);
+    color: var(--brand-brown);
+    background: #fff;
+}
+
+.nav-icon-btn:hover {
+    background: rgba(98, 34, 0, 0.08);
+    color: var(--brand-brown-2);
+}
+
+/* Auth buttons */
+.btn-brown {
+    background: var(--brand-brown);
+    border-color: var(--brand-brown);
+    color: #fff;
+    border-radius: 12px;
+    padding: 0.55rem 1rem;
+    font-weight: 800;
+}
+
+.btn-brown:hover {
+    background: var(--brand-brown-2);
+    border-color: var(--brand-brown-2);
+    color: #fff;
+}
+
+.btn-brown-outline {
+    background: #fff;
+    border: 1px solid rgba(98, 34, 0, 0.25);
+    color: var(--brand-brown);
+    border-radius: 12px;
+    padding: 0.55rem 1rem;
+    font-weight: 800;
+}
+
+/* Bootstrap toggler */
+.navbar-toggler:focus {
+    box-shadow: none !important;
+}
+
+.navbar-toggler-icon {
+    filter: contrast(1.2);
+}
+
+/* =========================================
+   MOBILE NAVBAR RESET (rounded & spacing)
+   ========================================= */
+@media (max-width: 576px) {
+    .navbar-floating {
+        top: 10px;
+        width: calc(100% - 20px);
+        padding: 10px 12px;
+        border-radius: 16px; /* reset rounded */
+    }
+
+    .brand-green-pill {
+        padding: 8px 10px;
+        border-radius: 14px; /* reset rounded brand */
+    }
+
+    .navbar-floating .nav-link {
+        padding: 0.6rem 0.8rem;
+        border-radius: 12px;
+    }
+}
+
+/* =========================================
+   OPTIONAL: prettify collapse menu di mobile
+   ========================================= */
+@media (max-width: 991.98px) {
+    .navbar-floating .navbar-collapse {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.footer-soft {
+    background: rgba(255, 255, 255, 0.85);
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* =========================================
+   IMPORT KB PAGE
+   ========================================= */
+.page-title {
+    font-weight: 800;
+    color: #1f2937;
+    letter-spacing: -0.2px;
+}
+
+.muted-hint {
+    color: #6b7280;
+}
+
+/* Soft card (Import + umum) */
+.card-soft {
+    border: 1px solid rgba(98, 34, 0, 0.1) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 10px 30px rgba(16, 24, 40, 0.08) !important;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+}
+
+/* Card header */
+.card-soft .card-header {
+    background: transparent !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+    padding: 18px 20px;
+}
+
+.card-soft .card-body {
+    padding: 20px;
+}
+
+/* Form */
+.form-label {
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 0.4rem;
+}
+
+.form-control,
+.form-select {
+    border-radius: 12px !important;
+    border-color: rgba(0, 0, 0, 0.12) !important;
+    padding: 0.65rem 0.85rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: rgba(98, 34, 0, 0.35) !important;
+    box-shadow: 0 0 0 0.25rem rgba(98, 34, 0, 0.12) !important;
+}
+
+/* Buttons override */
+.btn-primary {
+    background: var(--brand-brown) !important;
+    border-color: var(--brand-brown) !important;
+    border-radius: 12px !important;
+    font-weight: 700;
+    padding: 0.6rem 1rem;
+}
+
+.btn-primary:hover {
+    background: var(--brand-brown-2) !important;
+    border-color: var(--brand-brown-2) !important;
+}
+
+/* Alert */
+.alert {
+    border-radius: 14px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Result JSON */
+pre.pretty-json {
+    background: #0b1220;
+    color: #e5e7eb;
+    border-radius: 14px;
+    padding: 14px;
+    overflow: auto;
+    max-height: 320px;
+    margin: 0;
+}
+
+/* =========================================
+   CHAT PAGE
+   ========================================= */
+
+/* Pastikan form chat selalu satu baris */
+#chatForm {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#chatForm .input-pill {
+    flex: 1 1 auto;
+    min-width: 0; /* penting agar input tidak memaksa tombol turun */
+}
+
+.chat-title {
+    font-weight: 900;
+    letter-spacing: -0.3px;
+    color: #1f2937;
+}
+
+/* Chat card */
+.card-chat {
+    border: 1px solid rgba(98, 34, 0, 0.1) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 10px 30px rgba(16, 24, 40, 0.08) !important;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+}
+
+/* Chat body */
+.chat-box {
+    height: 62vh;
+    overflow-y: auto;
+    padding: 18px;
+    background: radial-gradient(
+            1200px 500px at 20% -20%,
+            rgba(98, 34, 0, 0.06),
+            transparent 55%
+        ),
+        radial-gradient(
+            900px 500px at 80% 0%,
+            rgba(11, 107, 46, 0.06),
+            transparent 55%
+        ),
+        #fbfbfc;
+}
+
+/* Chat bubbles */
+.bubble {
+    display: inline-block; /* penting agar fit ke konten */
+    width: fit-content; /* lebar mengikuti teks */
+    max-width: 86%; /* tetap aman di layar kecil */
+    min-width: 44px; /* cegah terlalu sempit (1–2 huruf) */
+
+    padding: 12px 14px;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 8px 18px rgba(16, 24, 40, 0.06);
+
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.35rem;
+    animation: fadeUp 0.15s ease-out;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.bubble-user {
+    margin-left: auto;
+    background: var(--brand-brown);
+    color: #fff;
+    border-top-right-radius: 8px;
+}
+
+.bubble-bot {
+    margin-right: auto;
+    background: #fff;
+    color: #111827;
+    border-top-left-radius: 8px;
+}
+
+/* Chat footer */
+.chat-footer {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+    padding: 14px;
+}
+
+/* Input & send */
+.input-pill {
+    border-radius: 999px !important;
+    padding: 0.7rem 1rem !important;
+    border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+.input-pill:focus {
+    border-color: rgba(98, 34, 0, 0.35) !important;
+    box-shadow: 0 0 0 0.25rem rgba(98, 34, 0, 0.12) !important;
+}
+
+.btn-send {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    white-space: nowrap;
+    flex: 0 0 auto;
+
+    min-width: 112px; /* desktop ada teks */
+}
+
+/* icon konsisten */
+.btn-send i {
+    font-size: 1.05rem;
+    line-height: 1;
+}
+
+.btn-send:hover {
+    background: var(--brand-brown-2) !important;
+    border-color: var(--brand-brown-2) !important;
+}
+
+/* Citations */
+.cite-box {
+    background: rgba(17, 24, 39, 0.03);
+    border: 1px dashed rgba(17, 24, 39, 0.18);
+    border-radius: 14px;
+    padding: 10px 12px;
+}
+
+.badge-warn {
+    background: rgba(245, 158, 11, 0.18) !important;
+    color: #92400e !important;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 999px;
+    font-weight: 800;
+    padding: 0.45rem 0.65rem;
+}
+
+/* Mobile: tombol jadi icon-only */
+@media (max-width: 576px) {
+    .btn-send {
+        min-width: 46px;
+        width: 46px;
+        height: 46px;
+        padding: 0 !important;
+        border-radius: 999px !important;
+    }
+
+    .btn-send-text {
+        display: none;
+    }
+}
